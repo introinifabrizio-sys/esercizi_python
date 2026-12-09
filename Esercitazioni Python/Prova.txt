@@ -1,0 +1,28 @@
+up="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+low="abcdefghijklmnopqrstuvwxyz"
+n="0123456789"
+
+trovato=False
+check_up=False
+check_low=False
+check_num=False
+check_len=False
+while trovato==False:
+    password= input("Inserisci password: ")
+    lunghezza= len(password)
+    if lunghezza >=8:
+        check_len=True
+    for elem in password:
+        if elem in up:
+            check_up=True
+            break
+    for elem in password:
+        if elem in low:
+            check_low=True
+            break
+    for elem in password:
+        if elem in n:
+            check_num=True
+            break
+    trovato= check_len and check_up and check_low and check_num
+print("Password configurata correttamente")
